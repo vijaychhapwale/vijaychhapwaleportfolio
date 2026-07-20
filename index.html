@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijay Chhapwale | Data Analyst Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: #0f1117;
+      --bg-card2: #131720;
+      --accent: #e8405a;
+      --accent2: #ff6b7a;
+      --text: #ffffff;
+      --text-muted: #8b95a5;
+      --border: #1e2535;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+    }
+    .nav-inner {
+      max-width: 80rem; margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .nav-inner { padding: 0 24px; } }
+    @media (min-width: 1024px) { .nav-inner { padding: 0 32px; } }
+    .nav-row {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 1.25rem; font-weight: 700; color: #ffffff;
+      background: none; border: none; cursor: pointer;
+      transition: color 0.2s; padding: 0;
+    }
+    .nav-logo:hover { color: #fb7185; }
+    .nav-links { display: none; gap: 32px; align-items: center; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-link {
+      color: #d1d5db; font-size: 0.875rem; font-weight: 500;
+      background: none; border: none; cursor: pointer; padding: 0;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fb7185; }
+    .nav-hamburger {
+      display: flex; background: none; border: none; cursor: pointer;
+      color: #ffffff; transition: color 0.2s ease; padding: 0;
+      align-items: center; justify-content: center;
+    }
+    .nav-hamburger:hover { color: #fb7185; }
+    @media (min-width: 768px) { .nav-hamburger { display: none; } }
+    /* Mobile dropdown */
+    .nav-overlay {
+      position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 200;
+      display: none; flex-direction: column;
+      pointer-events: none;
+      border-top: 1px solid rgba(255,255,255,0.25);
+      background: linear-gradient(
+        to bottom,
+        rgba(6,9,18,0.3) 0%,
+        rgba(6,9,18,0.28) 85%,
+        rgba(6,9,18,0.0) 100%
+      );
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, black 85%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 0%, black 85%, transparent 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .nav-overlay.open { display: flex; animation: dropDown 0.25s ease forwards; }
+    @keyframes dropDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .nav-overlay-links {
+      display: flex; flex-direction: column;
+      padding: 12px 24px; pointer-events: auto;
+    }
+    .nav-overlay-link {
+      display: block; width: 100%; background: none; border: none; cursor: pointer;
+      color: #e5e7eb; font-size: 1.1rem; font-weight: 500;
+      text-align: left; padding: 14px 0;
+      transition: color 0.2s; letter-spacing: 0.01em;
+    }
+    .nav-overlay-link:hover { color: #fb7185; }
+
+    /* HERO */
+    #home {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      background: linear-gradient(to bottom right, #000000, #111827, #000000);
+      overflow: hidden;
+    }
+    .particles {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 56rem; margin: 0 auto;
+      padding: 0 16px; text-align: center;
+    }
+    @media (min-width: 640px) { .hero-content { padding: 0 24px; } }
+    @media (min-width: 1024px) { .hero-content { padding: 0 32px; } }
+    .hero-inner { display: flex; flex-direction: column; gap: 24px; }
+    .hero-name {
+      font-size: 3rem; font-weight: 700; color: #ffffff;
+      line-height: 1.1; margin-bottom: 16px;
+    }
+    @media (min-width: 640px) { .hero-name { font-size: 3.75rem; } }
+    @media (min-width: 768px) { .hero-name { font-size: 4.5rem; } }
+    .hero-title-wrap { display: inline-block; }
+    .hero-title {
+      font-size: 1.875rem; font-weight: 600; margin: 0;
+      background: linear-gradient(to right, #fb7185, #ef4444, #e11d48);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; display: inline-block;
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 2.25rem; } }
+    @media (min-width: 768px) { .hero-title { font-size: 3rem; } }
+    .hero-sub {
+      color: #d1d5db;
+      font-size: 1.125rem; max-width: 42rem; margin: 0 auto;
+    }
+    @media (min-width: 640px) { .hero-sub { font-size: 1.25rem; } }
+    .hero-btns {
+      display: flex; flex-direction: column; gap: 16px;
+      justify-content: center; align-items: center;
+      margin-top: 32px;
+    }
+    @media (min-width: 640px) { .hero-btns { flex-direction: row; } }
+    .btn-primary {
+      background: linear-gradient(to right, #e11d48, #b91c1c);
+      color: white; padding: 24px 32px;
+      border: none; border-radius: 8px; font-size: 1.125rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+      justify-content: center; gap: 8px; white-space: nowrap;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(to right, #be123c, #991b1b);
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px -3px rgba(244,63,94,0.5);
+    }
+    .btn-outline {
+      background: transparent; color: #fb7185; padding: 24px 32px;
+      border: 2px solid #f43f5e; border-radius: 8px;
+      font-size: 1.125rem; font-weight: 500; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      white-space: nowrap; transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(244,63,94,0.1); color: #ffffff; transform: scale(1.05);
+    }
+    .scroll-indicator {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      color: #fb7185; background: none; border: none; cursor: pointer; padding: 0;
+      animation: bounce 1s infinite; transition: color 0.2s ease;
+    }
+    .scroll-indicator:hover { color: #fda4af; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+      50% { transform: translateX(-50%) translateY(-8px); animation-timing-function: cubic-bezier(0,0,0.2,1); }
+    }
+    .resume-btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(to right, #e11d48, #b91c1c);
+      color: white; padding: 24px 32px;
+      border: none; border-radius: 6px; font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .resume-btn-primary:hover { background: linear-gradient(to right, #be123c, #991b1b); transform: scale(1.05); }
+    .resume-btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; color: #fb7185; padding: 24px 32px;
+      border: 2px solid #f43f5e; border-radius: 6px;
+      font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .resume-btn-outline:hover { background: rgba(244,63,94,0.1); transform: scale(1.05); }
+    .resume-preview {
+      display: none; background: linear-gradient(to bottom right, #111827, #000000);
+      border: 1px solid rgba(136,19,55,0.3);
+      border-radius: 12px; padding: 40px; margin-top: 24px; text-align: left;
+    }
+    .resume-preview.show { display: block; }
+    .resume-preview h2 { text-align: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; color: #ffffff; }
+    .resume-preview .rp-title { text-align: center; color: #fb7185; font-size: 1rem; margin-bottom: 4px; }
+    .resume-preview .rp-contact { text-align: center; color: #9ca3af; font-size: 0.85rem; margin-bottom: 28px; }
+    .rp-section { margin-bottom: 24px; }
+    .rp-section h3 { color: #fb7185; font-size: 0.95rem; font-weight: 600; border-bottom: 1px solid rgba(136,19,55,0.3); padding-bottom: 6px; margin-bottom: 14px; }
+    .rp-section p { color: #9ca3af; font-size: 0.88rem; line-height: 1.7; }
+    .rp-item { margin-bottom: 14px; }
+    .rp-item h4 { font-size: 0.92rem; font-weight: 600; color: #ffffff; margin-bottom: 2px; }
+    .rp-item .rp-meta { color: #9ca3af; font-size: 0.82rem; margin-bottom: 4px; }
+    .rp-item .rp-desc { color: #9ca3af; font-size: 0.85rem; }
+    .resume-preview-note { text-align: center; color: #9ca3af; font-size: 0.8rem; margin-top: 20px; }
+
+    /* SECTIONS COMMON */
+    section { padding: 100px 48px; }
+    .section-title {
+      text-align: center; font-size: 2.2rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .section-title span { color: var(--accent2); }
+    .section-underline {
+      width: 60px; height: 3px; background: var(--accent);
+      margin: 0 auto 60px; border-radius: 2px;
+    }
+    .section-subtitle {
+      text-align: center; color: var(--text-muted); font-size: 0.95rem;
+      margin-bottom: 60px; margin-top: -44px;
+    }
+
+    /* ABOUT */
+    #about {
+      background: linear-gradient(to bottom, #000000, #111827);
+      padding: 80px 0;
+    }
+    .about-inner {
+      max-width: 72rem; margin: 0 auto; padding: 0 16px;
+    }
+    @media (min-width: 640px) { .about-inner { padding: 0 24px; } }
+    @media (min-width: 1024px) { .about-inner { padding: 0 32px; } }
+    .about-heading { text-align: center; margin-bottom: 48px; }
+    .about-heading h2 { font-size: 2.25rem; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
+    @media (min-width: 768px) { .about-heading h2 { font-size: 3rem; } }
+    .about-heading h2 span { color: #f43f5e; }
+    .about-underline {
+      width: 80px; height: 4px; margin: 0 auto;
+      background: linear-gradient(to right, #f43f5e, #dc2626);
+      border-radius: 2px;
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 48px; align-items: center; margin-bottom: 64px;
+    }
+    @media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+    .about-text { display: flex; flex-direction: column; gap: 24px; }
+    .about-text p:first-child { color: #d1d5db; font-size: 1.125rem; line-height: 1.75; }
+    .about-text p:last-child { color: #9ca3af; line-height: 1.75; }
+    .about-card-main {
+      aspect-ratio: 1/1; border-radius: 16px;
+      background: linear-gradient(to bottom right, rgba(136,19,55,0.3), #000000);
+      border: 1px solid rgba(244,63,94,0.2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .about-card-inner { text-align: center; padding: 32px; }
+    .about-card-inner svg { width: 80px; height: 80px; color: #fb7185; margin: 0 auto 16px; display: block; }
+    .about-card-inner h3 { font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+    .about-card-inner p { color: #9ca3af; }
+    .about-features {
+      display: grid; grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) { .about-features { grid-template-columns: repeat(3, 1fr); } }
+    .feature-card {
+      background: linear-gradient(to bottom right, #111827, #000000);
+      border: 1px solid rgba(136,19,55,0.3);
+      border-radius: 12px; padding: 24px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
+      transition: all 0.3s ease; cursor: default;
+      box-shadow: none;
+    }
+    .feature-card:hover {
+      border-color: rgba(244,63,94,0.5);
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px -5px rgba(244,63,94,0.2);
+    }
+    .feature-card .icon-circle {
+      padding: 16px;
+      background: linear-gradient(to bottom right, rgba(136,19,55,0.3), rgba(76,5,25,0.3));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-card .icon-circle svg { width: 32px; height: 32px; color: #fb7185; }
+    .feature-card h4 { font-size: 1.25rem; font-weight: 600; color: #ffffff; }
+    .feature-card p { color: #9ca3af; font-size: 0.875rem; }
+
+    /* PROJECTS */
+    #projects {
+      background: linear-gradient(to bottom, #111827, #000000);
+      padding: 80px 0;
+    }
+    .projects-inner {
+      max-width: 80rem; margin: 0 auto; padding: 0 16px;
+    }
+    @media (min-width: 640px) { .projects-inner { padding: 0 24px; } }
+    @media (min-width: 1024px) { .projects-inner { padding: 0 32px; } }
+    .projects-heading { text-align: center; margin-bottom: 48px; }
+    .projects-heading h2 { font-size: 2.25rem; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
+    @media (min-width: 768px) { .projects-heading h2 { font-size: 3rem; } }
+    .projects-heading h2 span { color: #f43f5e; }
+    .projects-underline {
+      width: 80px; height: 4px; margin: 0 auto 16px;
+      background: linear-gradient(to right, #f43f5e, #dc2626);
+      border-radius: 2px;
+    }
+    .projects-heading p { color: #9ca3af; max-width: 42rem; margin: 0 auto; }
+    .projects-grid {
+      display: grid; grid-template-columns: 1fr; gap: 32px;
+    }
+    @media (min-width: 768px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
+    .project-card {
+      background: linear-gradient(to bottom right, #111827, #000000);
+      border: 1px solid rgba(136,19,55,0.3);
+      border-radius: 12px; overflow: hidden;
+      transition: all 0.3s ease; position: relative;
+    }
+    .project-card:hover {
+      border-color: rgba(244,63,94,0.5);
+      transform: scale(1.02);
+      box-shadow: 0 20px 40px -10px rgba(244,63,94,0.2);
+    }
+    .project-img-wrap { position: relative; overflow: hidden; }
+    .project-img-wrap img {
+      width: 100%; height: 192px; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .project-img-wrap img { transform: scale(1.1); }
+    .project-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .project-card:hover .project-img-overlay { opacity: 1; }
+    .project-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .project-body h3 {
+      font-size: 1.5rem; font-weight: 600; color: #ffffff;
+      transition: color 0.2s;
+    }
+    .project-card:hover .project-body h3 { color: #fb7185; }
+    .project-body p { color: #9ca3af; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex; align-items: center;
+      background: rgba(136,19,55,0.3); color: #fda4af;
+      border: 1px solid rgba(159,18,57,0.5);
+      padding: 2px 10px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .tag:hover { background: rgba(136,19,55,0.5); }
+    .project-btns { display: flex; gap: 12px; padding-top: 16px; }
+    .btn-ghost {
+      flex: 1; height: 36px; padding: 0 16px;
+      border: 1px solid rgba(244,63,94,0.5);
+      background: transparent; color: #fb7185; border-radius: 6px;
+      font-size: 0.875rem; font-weight: 500; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(244,63,94,0.1); border-color: #f43f5e; }
+    .btn-red {
+      flex: 1; height: 36px; padding: 0 16px;
+      background: linear-gradient(to right, #e11d48, #b91c1c);
+      color: white; border: none; border-radius: 6px;
+      font-size: 0.875rem; font-weight: 500; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-red:hover { background: linear-gradient(to right, #be123c, #991b1b); }
+
+    /* SKILLS */
+    #skills {
+      background: linear-gradient(to bottom, #000000, #111827);
+      padding: 80px 0;
+    }
+    .skills-inner {
+      max-width: 72rem; margin: 0 auto; padding: 0 16px;
+    }
+    @media (min-width: 640px) { .skills-inner { padding: 0 24px; } }
+    @media (min-width: 1024px) { .skills-inner { padding: 0 32px; } }
+    .skills-heading { text-align: center; margin-bottom: 48px; }
+    .skills-heading h2 { font-size: 2.25rem; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
+    @media (min-width: 768px) { .skills-heading h2 { font-size: 3rem; } }
+    .skills-heading h2 span { color: #f43f5e; }
+    .skills-underline {
+      width: 80px; height: 4px; margin: 0 auto 16px;
+      background: linear-gradient(to right, #f43f5e, #dc2626);
+      border-radius: 2px;
+    }
+    .skills-heading p { color: #9ca3af; max-width: 42rem; margin: 0 auto; }
+    .skills-grid {
+      display: grid; grid-template-columns: 1fr; gap: 24px;
+    }
+    @media (min-width: 768px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+    .skill-card {
+      background: linear-gradient(to bottom right, #111827, #000000);
+      border: 1px solid rgba(136,19,55,0.3);
+      border-radius: 12px; padding: 24px;
+      transition: all 0.3s ease;
+    }
+    .skill-card:hover {
+      border-color: rgba(244,63,94,0.5);
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px -5px rgba(244,63,94,0.2);
+    }
+    .skill-card h4 {
+      font-size: 1.25rem; font-weight: 600; color: #ffffff;
+      margin-bottom: 16px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(136,19,55,0.5);
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      display: inline-flex; align-items: center;
+      background: rgba(136,19,55,0.2); color: #fda4af;
+      border: 1px solid rgba(159,18,57,0.3);
+      padding: 2px 10px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 600;
+      transition: all 0.2s; cursor: default;
+    }
+    .skill-tag:hover { background: rgba(136,19,55,0.4); border-color: rgba(159,18,57,0.5); }
+
+    /* RESUME */
+    #resume {
+      background: linear-gradient(to bottom, #111827, #000000);
+      padding: 80px 0;
+    }
+    .resume-inner {
+      max-width: 56rem; margin: 0 auto; padding: 0 16px;
+    }
+    @media (min-width: 640px) { .resume-inner { padding: 0 24px; } }
+    @media (min-width: 1024px) { .resume-inner { padding: 0 32px; } }
+    .resume-heading { text-align: center; margin-bottom: 48px; }
+    .resume-heading h2 { font-size: 2.25rem; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
+    @media (min-width: 768px) { .resume-heading h2 { font-size: 3rem; } }
+    .resume-heading h2 span { color: #f43f5e; }
+    .resume-underline {
+      width: 80px; height: 4px; margin: 0 auto 16px;
+      background: linear-gradient(to right, #f43f5e, #dc2626);
+      border-radius: 2px;
+    }
+    .resume-heading p { color: #9ca3af; max-width: 42rem; margin: 0 auto; }
+    .resume-card {
+      background: linear-gradient(to bottom right, #111827, #000000);
+      border: 1px solid rgba(136,19,55,0.3);
+      border-radius: 12px; padding: 32px;
+    }
+    .resume-card-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
+    }
+    .resume-icon {
+      padding: 24px;
+      background: linear-gradient(to bottom right, rgba(136,19,55,0.3), rgba(76,5,25,0.3));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .resume-icon svg { width: 64px; height: 64px; color: #fb7185; }
+    .resume-text { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+    .resume-text h3 { font-size: 1.5rem; font-weight: 600; color: #ffffff; }
+    .resume-text p { color: #9ca3af; }
+    .resume-btns {
+      display: flex; flex-direction: column; gap: 16px; width: 100%;
+    }
+    @media (min-width: 640px) { .resume-btns { flex-direction: row; width: auto; } }
+
+    /* CONTACT */
+    #contact {
+      background: linear-gradient(to bottom, #000000, #111827);
+      padding: 80px 0;
+    }
+    .contact-inner {
+      max-width: 56rem; margin: 0 auto; padding: 0 16px;
+    }
+    @media (min-width: 640px) { .contact-inner { padding: 0 24px; } }
+    @media (min-width: 1024px) { .contact-inner { padding: 0 32px; } }
+    .contact-heading { text-align: center; margin-bottom: 48px; }
+    .contact-heading h2 { font-size: 2.25rem; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
+    @media (min-width: 768px) { .contact-heading h2 { font-size: 3rem; } }
+    .contact-heading h2 span { color: #f43f5e; }
+    .contact-underline {
+      width: 80px; height: 4px; margin: 0 auto 16px;
+      background: linear-gradient(to right, #f43f5e, #dc2626);
+      border-radius: 2px;
+    }
+    .contact-heading p { color: #9ca3af; max-width: 42rem; margin: 0 auto; }
+    .contact-cards {
+      display: grid; grid-template-columns: 1fr;
+      gap: 24px; margin-bottom: 48px;
+    }
+    @media (min-width: 768px) { .contact-cards { grid-template-columns: repeat(3, 1fr); } }
+    .contact-card {
+      background: linear-gradient(to bottom right, #111827, #000000);
+      border: 1px solid rgba(136,19,55,0.3);
+      border-radius: 12px; padding: 24px; text-align: center;
+      transition: all 0.3s ease;
+    }
+    .contact-card:hover {
+      border-color: rgba(244,63,94,0.5);
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px -5px rgba(244,63,94,0.2);
+    }
+    .contact-card-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .contact-icon {
+      padding: 12px;
+      background: linear-gradient(to bottom right, rgba(136,19,55,0.3), rgba(76,5,25,0.3));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-icon svg { width: 24px; height: 24px; color: #fb7185; }
+    .contact-card h4 { font-size: 1.125rem; font-weight: 600; color: #ffffff; }
+    .contact-card a, .contact-card p {
+      color: #9ca3af; font-size: 0.875rem; text-decoration: none;
+      transition: color 0.2s; word-break: break-all;
+    }
+    .contact-card a:hover { color: #fb7185; }
+    .connect-box {
+      background: linear-gradient(to bottom right, #111827, #000000);
+      border: 1px solid rgba(136,19,55,0.3);
+      border-radius: 12px; padding: 32px;
+    }
+    .connect-box h3 { font-size: 1.5rem; font-weight: 600; color: #ffffff; text-align: center; margin-bottom: 24px; }
+    .social-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .social-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(to right, rgba(136,19,55,0.3), rgba(76,5,25,0.3));
+      border: 1px solid rgba(159,18,57,0.3);
+      border-radius: 8px; text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .social-btn:hover {
+      border-color: rgba(244,63,94,0.5);
+      background: linear-gradient(to right, rgba(136,19,55,0.5), rgba(76,5,25,0.5));
+      transform: scale(1.05);
+    }
+    .social-btn svg { width: 20px; height: 20px; color: #fb7185; transition: color 0.2s; }
+    .social-btn:hover svg { color: #fda4af; }
+    .social-btn span { color: #ffffff; font-weight: 500; font-size: 0.875rem; transition: color 0.2s; }
+    .social-btn:hover span { color: #fda4af; }
+
+    /* FOOTER */
+    footer {
+      background: #000000;
+      border-top: 1px solid rgba(136,19,55,0.3);
+    }
+    .footer-inner {
+      max-width: 80rem; margin: 0 auto;
+      padding: 48px 16px;
+    }
+    @media (min-width: 640px) { .footer-inner { padding: 48px 24px; } }
+    @media (min-width: 1024px) { .footer-inner { padding: 48px 32px; } }
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 32px; margin-bottom: 32px;
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer-brand h3 { font-size: 1.5rem; font-weight: 700; color: #ffffff; }
+    .footer-brand > p { color: #9ca3af; font-size: 0.875rem; line-height: 1.6; }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-social {
+      padding: 8px;
+      background: rgba(136,19,55,0.2);
+      border: 1px solid rgba(159,18,57,0.3);
+      border-radius: 8px; text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .footer-social:hover { background: rgba(136,19,55,0.4); border-color: rgba(244,63,94,0.5); }
+    .footer-social svg { width: 20px; height: 20px; color: #fb7185; }
+    .footer-col { display: flex; flex-direction: column; gap: 16px; }
+    .footer-col h3 { font-size: 1.25rem; font-weight: 600; color: #ffffff; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li button {
+      background: none; border: none; cursor: pointer;
+      color: #9ca3af; font-size: 0.875rem;
+      transition: color 0.2s; text-align: left; padding: 0;
+    }
+    .footer-col ul li button:hover { color: #fb7185; }
+    .footer-col ul li a {
+      color: #9ca3af; font-size: 0.875rem; text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: #fb7185; }
+    .footer-col ul li a svg { width: 16px; height: 16px; }
+    .footer-col ul li span, .footer-col ul li p { color: #9ca3af; font-size: 0.875rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(136,19,55,0.3);
+      padding-top: 32px;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    @media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; } }
+    .footer-bottom p { color: #9ca3af; font-size: 0.875rem; }
+    .footer-bottom .made-with { display: flex; align-items: center; gap: 4px; }
+    .footer-bottom .made-with svg { width: 16px; height: 16px; color: #f43f5e; fill: #f43f5e; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-row">
+      <button class="nav-logo" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Portfolio</button>
+      <div class="nav-links">
+        <button class="nav-link" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</button>
+        <button class="nav-link" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</button>
+        <button class="nav-link" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</button>
+        <button class="nav-link" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</button>
+        <button class="nav-link" onclick="document.getElementById('resume').scrollIntoView({behavior:'smooth'})">Resume</button>
+        <button class="nav-link" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+      </div>
+      <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile dropdown -->
+  <div class="nav-overlay" id="navOverlay">
+    <div class="nav-overlay-links">
+      <button class="nav-overlay-link" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'});closeMobileMenu()">Home</button>
+      <button class="nav-overlay-link" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});closeMobileMenu()">About</button>
+      <button class="nav-overlay-link" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'});closeMobileMenu()">Projects</button>
+      <button class="nav-overlay-link" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'});closeMobileMenu()">Skills</button>
+      <button class="nav-overlay-link" onclick="document.getElementById('resume').scrollIntoView({behavior:'smooth'});closeMobileMenu()">Resume</button>
+      <button class="nav-overlay-link" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeMobileMenu()">Contact</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <canvas class="particles" id="particleCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-inner">
+      <h1 class="hero-name">Vijay Chhapwale</h1>
+      <div class="hero-title-wrap">
+        <h2 class="hero-title">Data Analyst</h2>
+      </div>
+      <p class="hero-sub">Fresher | Turning Data into Insights</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work</button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+      </div>
+    </div>
+  </div>
+  <button class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-heading">
+      <h2>About <span>Me</span></h2>
+      <div class="about-underline"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Passionate data analyst with a keen eye for patterns and insights. Experienced in data visualization, statistical analysis, and creating data-driven solutions. Currently seeking opportunities to apply my analytical skills and contribute to impactful projects.</p>
+        <p>I'm passionate about leveraging data to solve real-world problems and drive business decisions. With a strong foundation in statistical analysis and data visualization, I'm eager to contribute to meaningful projects and continue growing in the field of data analytics.</p>
+      </div>
+      <div class="about-card-main">
+        <div class="about-card-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+          <h3>Data-Driven</h3>
+          <p>Turning numbers into narratives</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-features">
+      <div class="feature-card">
+        <div class="icon-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+        </div>
+        <h4>Data Visualization</h4>
+        <p>Creating compelling visual stories from complex datasets</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+        </div>
+        <h4>Data Processing</h4>
+        <p>Cleaning and transforming raw data into actionable insights</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+        </div>
+        <h4>Statistical Analysis</h4>
+        <p>Applying statistical methods to uncover patterns and trends</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-inner">
+    <div class="projects-heading">
+      <h2>My <span>Projects</span></h2>
+      <div class="projects-underline"></div>
+      <p>Here are some of my recent data analysis projects showcasing my skills in data visualization, machine learning, and statistical analysis.</p>
+    </div>
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Sales Performance Dashboard" loading="lazy">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <h3>Sales Performance Dashboard</h3>
+          <p>Interactive dashboard analyzing sales trends, customer behavior, and revenue patterns across multiple regions. Built with Python and Tableau.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Tableau</span><span class="tag">Pandas</span><span class="tag">SQL</span>
+          </div>
+          <div class="project-btns">
+            <a href="#" class="btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              Code
+            </a>
+            <a href="#" class="btn-red">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+              Demo
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Customer Churn Prediction" loading="lazy">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <h3>Customer Churn Prediction</h3>
+          <p>Machine learning model to predict customer churn with 85% accuracy. Implemented data preprocessing, feature engineering, and model optimization.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
+          </div>
+          <div class="project-btns">
+            <a href="#" class="btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              Code
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?w=800&q=80" alt="E-commerce Analytics Platform" loading="lazy">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <h3>E-commerce Analytics Platform</h3>
+          <p>Comprehensive analytics solution for tracking user behavior, conversion rates, and product performance. Includes real-time data processing.</p>
+          <div class="tags">
+            <span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Excel</span>
+          </div>
+          <div class="project-btns">
+            <a href="#" class="btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              Code
+            </a>
+            <a href="#" class="btn-red">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+              Demo
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 4 -->
+      <div class="project-card">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=800&q=80" alt="COVID-19 Data Visualization" loading="lazy">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <h3>COVID-19 Data Visualization</h3>
+          <p>Interactive visualization of COVID-19 trends, vaccination rates, and geographic distribution. Real-time data updates and multiple chart types.</p>
+          <div class="tags">
+            <span class="tag">D3.js</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">API Integration</span>
+          </div>
+          <div class="project-btns">
+            <a href="#" class="btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              Code
+            </a>
+            <a href="#" class="btn-red">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+              Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="skills-heading">
+      <h2>Technical <span>Skills</span></h2>
+      <div class="skills-underline"></div>
+      <p>A comprehensive toolkit for data analysis, visualization, and machine learning.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Programming Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Data Analysis Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Google Sheets</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Visualization Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Seaborn</span>
+          <span class="skill-tag">D3.js</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Databases</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Machine Learning</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Regression</span>
+          <span class="skill-tag">Classification</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Other Skills</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Statistical Analysis</span>
+          <span class="skill-tag">Data Cleaning</span>
+          <span class="skill-tag">ETL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="resume-inner">
+    <div class="resume-heading">
+      <h2>My <span>Resume</span></h2>
+      <div class="resume-underline"></div>
+      <p>Download my resume or view it online to learn more about my experience and qualifications.</p>
+    </div>
+    <div class="resume-card">
+      <div class="resume-card-inner">
+        <div class="resume-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+        </div>
+        <div class="resume-text">
+          <h3>Resume Document</h3>
+          <p>View or download my complete resume</p>
+        </div>
+        <div class="resume-btns">
+          <button class="resume-btn-primary" onclick="toggleResume(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            View Resume
+          </button>
+          <button class="resume-btn-outline" onclick="downloadResume()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+            Download PDF
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="resume-preview" id="resumePreview">
+      <h2>Vijay Chhapwale</h2>
+      <p class="rp-title">Data Analyst</p>
+      <p class="rp-contact"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9ceaf5f6fde5fff4f4fdecebfdf0f9dcfbf1fdf5f0b2fff3f1">[email&#160;protected]</a> | 7208525075</p>
+      <div class="rp-section">
+        <h3>Summary</h3>
+        <p>Passionate data analyst with a keen eye for patterns and insights. Experienced in data visualization, statistical analysis, and creating data-driven solutions. Currently seeking opportunities to apply my analytical skills and contribute to impactful projects.</p>
+      </div>
+      <div class="rp-section">
+        <h3>Education</h3>
+        <div class="rp-item">
+          <h4>Bachelor of Science in Data Science</h4>
+          <p class="rp-meta">State University | 2024</p>
+          <p class="rp-desc">Relevant coursework: Statistics, Machine Learning, Data Mining, Database Systems</p>
+        </div>
+      </div>
+      <div class="rp-section">
+        <h3>Experience</h3>
+        <div class="rp-item">
+          <h4>Data Analysis Intern</h4>
+          <p class="rp-meta">Tech Solutions Inc. | Jun 2024 - Aug 2024</p>
+          <p class="rp-desc">Analyzed customer data and created visualizations for business insights.</p>
+        </div>
+        <div class="rp-item">
+          <h4>Research Assistant</h4>
+          <p class="rp-meta">University Data Lab | Jan 2024 - May 2024</p>
+          <p class="rp-desc">Conducted statistical analysis on research data and prepared reports.</p>
+        </div>
+      </div>
+      <p class="resume-preview-note">This is a preview. Download the full PDF for complete details.</p>
+      <div style="text-align:center;margin-top:16px;">
+        <button class="resume-btn-primary" onclick="downloadResume()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+          Download PDF
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-heading">
+      <h2>Get In <span>Touch</span></h2>
+      <div class="contact-underline"></div>
+      <p>Feel free to reach out for collaborations, opportunities, or just a friendly chat about data!</p>
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-inner">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+          </div>
+          <h4>Email</h4>
+          <a href="/cdn-cgi/l/email-protection#e99f80838890c78a818188999e88858cd8dcd9dfa98e84888085c78a8684"><span class="__cf_email__" data-cfemail="dfa9b6b5bea6f1bcb7b7beafa8beb3baeeeaefe99fb8b2beb6b3f1bcb0b2">[email&#160;protected]</span></a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-inner">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
+          <h4>Phone</h4>
+          <a href="tel:7208525075">7208525075</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-inner">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <h4>Location</h4>
+          <p>Mumbai, Maharashtra</p>
+        </div>
+      </div>
+    </div>
+    <div class="connect-box">
+      <h3>Connect With Me</h3>
+      <div class="social-btns">
+        <a href="https://github.com/vijaychhapwale" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://linkedin.com/in/vijaychhapwale" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://twitter.com/vijaychhapwale" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+          <span>Twitter</span>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#aadcc3c0cbd384c9c2c2cbdaddcbc6cf9b9f9a9ceacdc7cbc3c684c9c5c7" class="social-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+          <span>Email</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <h3>Vijay Chhapwale</h3>
+        <p>Data Analyst passionate about turning data into actionable insights.</p>
+        <div class="footer-socials">
+          <a href="https://github.com/vijaychhapwale" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+          </a>
+          <a href="https://linkedin.com/in/vijaychhapwale" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <a href="https://twitter.com/vijaychhapwale" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+          </a>
+          <a href="/cdn-cgi/l/email-protection#c6b0afaca7bfe8a5aeaea7b6b1a7aaa3f7f3f6f086a1aba7afaae8a5a9ab" class="footer-social" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</button></li>
+          <li><button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</button></li>
+          <li><button onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</button></li>
+          <li><button onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</button></li>
+          <li><button onclick="document.getElementById('resume').scrollIntoView({behavior:'smooth'})">Resume</button></li>
+          <li><button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button></li>
+        </ul>
+      </div>
+      <!-- Contact Info -->
+      <div class="footer-col">
+        <h3>Contact Info</h3>
+        <ul>
+          <li>
+            <a href="/cdn-cgi/l/email-protection#a5d3cccfc4dc8bc6cdcdc4d5d2c4c9c094909593e5c2c8c4ccc98bc6cac8">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+              <span class="__cf_email__" data-cfemail="1d6b74777c64337e75757c6d6a7c71782c282d2b5d7a707c7471337e7270">[email&#160;protected]</span>
+            </a>
+          </li>
+          <li><span>7208525075</span></li>
+          <li><p>Mumbai, Maharashtra</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" style="justify-content: center;">
+      <p style="text-align: center;">© 2026 Vijay Chhapwale. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 20) {
+      navbar.style.background = 'rgba(0,0,0,0.95)';
+      navbar.style.backdropFilter = 'blur(12px)';
+      navbar.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.5)';
+    } else {
+      navbar.style.background = 'rgba(0,0,0,0.3)';
+      navbar.style.backdropFilter = 'blur(4px)';
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  function toggleMobileMenu() {
+    document.getElementById('navOverlay').classList.toggle('open');
+  }
+  function closeMobileMenu() {
+    document.getElementById('navOverlay').classList.remove('open');
+  }
+
+  // Particle canvas - random movement + fade in/out
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function createParticle() {
+    return {
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.5 + 1.5,
+      dx: (Math.random() - 0.5) * 0.5,
+      dy: (Math.random() - 0.5) * 0.5,
+      alpha: 0,
+      targetAlpha: Math.random() * 0.25 + 0.75,
+      fadeSpeed: Math.random() * 0.006 + 0.004,
+      fadingIn: true
+    };
+  }
+
+  for (let i = 0; i < 30; i++) {
+    const p = createParticle();
+    p.alpha = Math.random() * p.targetAlpha; // start at random alpha so not all fade in at once
+    p.fadingIn = Math.random() > 0.5;
+    particles.push(p);
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+      // Fade in / fade out cycle
+      if (p.fadingIn) {
+        p.alpha += p.fadeSpeed;
+        if (p.alpha >= p.targetAlpha) { p.alpha = p.targetAlpha; p.fadingIn = false; }
+      } else {
+        p.alpha -= p.fadeSpeed * 0.6;
+        if (p.alpha <= 0) {
+          const fresh = createParticle();
+          fresh.alpha = 0;
+          fresh.fadingIn = true;
+          particles[i] = fresh;
+          return;
+        }
+      }
+
+      // Random drift with slight wobble
+      p.dx += (Math.random() - 0.5) * 0.02;
+      p.dy += (Math.random() - 0.5) * 0.02;
+      // Clamp speed
+      const speed = Math.sqrt(p.dx * p.dx + p.dy * p.dy);
+      if (speed > 0.7) { p.dx *= 0.7 / speed; p.dy *= 0.7 / speed; }
+      p.x += p.dx;
+      p.y += p.dy;
+
+      // Wrap edges
+      if (p.x < -10) p.x = canvas.width + 10;
+      if (p.x > canvas.width + 10) p.x = -10;
+      if (p.y < -10) p.y = canvas.height + 10;
+      if (p.y > canvas.height + 10) p.y = -10;
+
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = `rgba(232,64,90,${p.alpha})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(232,64,90,${p.alpha})`;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // Toggle resume
+  function toggleResume(btn) {
+    const preview = document.getElementById('resumePreview');
+    const showing = preview.classList.toggle('show');
+    btn.innerHTML = showing
+      ? `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 
